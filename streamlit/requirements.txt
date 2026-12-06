@@ -1,0 +1,16 @@
+# --- model (from museum_guide.py) ---
+langchain>=0.2
+langchain-core>=0.2
+langchain-openai>=0.1
+langchain-chroma>=0.1
+chromadb>=0.5
+openpyxl>=3.1
+pandas>=2.0
+
+# --- web platform (app.py) ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+
+# --- streamlit deployment (streamlit_app.py) ---
+streamlit>=1.37

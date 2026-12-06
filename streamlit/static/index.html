@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>Gallery Guide · Raclin Murphy Museum of Art</title>
+  <meta name="description" content="Ask the Raclin Murphy Museum of Art gallery guide about artworks, artists, galleries, exhibitions, and how to find your way around." />
+  <meta name="theme-color" content="#0C2340" />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-text">
+          <span class="brand-name">Raclin Murphy Museum of Art</span>
+          <span class="brand-sub">Gallery Guide</span>
+        </span>
+      </div>
+      <span class="mode-badge" id="modeBadge" title="How the guide is answering right now">…</span>
+    </header>
+
+    <main class="transcript" id="transcript" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <h1 class="welcome-title">How can I help you explore?</h1>
+        <p class="welcome-lede">
+          Ask about an artwork, an artist, a gallery, what's on view, or how to find
+          your way around. Answers come only from the museum's own collection records,
+          with the sources shown.
+        </p>
+        <div class="suggestions" id="suggestions"></div>
+      </section>
+    </main>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input
+        class="composer-input"
+        id="input"
+        type="text"
+        name="q"
+        placeholder="Ask about art, galleries, or directions…"
+        aria-label="Ask the gallery guide a question"
+        enterkeyhint="send"
+      />
+      <button class="composer-send" id="send" type="submit" aria-label="Send question">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg>
+      </button>
+    </form>
+
+    <footer class="footzone">
+      <span id="footnote">A guide to the collection · University of Notre Dame</span>
+    </footer>
+  </div>
+
+  <script>
+    // Config. When FastAPI serves this page, backend "" means "same origin" and
+    // /api/ask works. When this file is opened with no backend (e.g. a static
+    // preview), the call fails and app.js answers client-side from demo_data.json.
+    window.MUSEUM_CONFIG = {
+      backend: "",                         // e.g. "https://guide.museum.nd.edu"; "" = same origin
+      demoDataUrl: "static/demo_data.json" // used only for the no-backend fallback
+    };
+  </script>
+  <script src="static/app.js"></script>
+</body>
+</html>

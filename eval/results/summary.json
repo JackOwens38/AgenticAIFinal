@@ -1,0 +1,38 @@
+{
+  "source_workbook": "tests/Museum_Guide_Question_Tests_RAG3.xlsx",
+  "canonical_test_set_questions": 50,
+  "question_ids": "Generated in workbook row order as RAG3-001 through RAG3-050; the source sheets have no question IDs.",
+  "baseline": {
+    "system_version": "GPT-4o-mini baseline",
+    "questions": 15,
+    "hand_correct": 3,
+    "hand_grade_source": "Sprint Packet #1 reports 3/15 manually graded",
+    "same_set_as_rag_v2_or_v3": false
+  },
+  "evaluations": [
+    {
+      "system_version": "Initial RAG",
+      "source_sheet": "Initial RAG",
+      "questions": 15,
+      "worksheet_correct_flags_true": 3,
+      "hand_grade_provenance": "not independently confirmed"
+    },
+    {
+      "system_version": "RAG v2",
+      "questions": 30,
+      "llm_judge_passes_correctness_at_least_4": 27,
+      "mean_correctness": 4.63,
+      "worksheet_correct_flags_true": 27,
+      "independent_hand_grades_confirmed": true
+    },
+    {
+      "system_version": "RAG v3",
+      "questions": 50,
+      "llm_judge_passes_correctness_at_least_4": 45,
+      "mean_correctness": 4.64,
+      "worksheet_correct_flags_true": 45,
+      "independent_hand_grades_confirmed": false
+    }
+  ],
+  "comparison_caveat": "Historical baseline contains 15 questions; RAG v2 and v3 contain 30 and 50. No matched same-set baseline judge results were found."
+}

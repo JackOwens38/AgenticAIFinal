@@ -46,7 +46,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 #: Default dataset path: env override, else the spreadsheet beside this file.
 DEFAULT_SPREADSHEET = os.environ.get(
     "MUSEUM_DATASET",
-    str(Path(__file__).resolve().parent / "Raclin_Murphy_Museum_Galleries_Dataset.xlsx"),
+    str(Path(__file__).resolve().parent.parent / "data" / "Raclin_Murphy_Museum_Galleries_Dataset.xlsx"),
 )
 
 GENERATOR_MODEL = "gpt-5.4-mini"          # writes the replies
